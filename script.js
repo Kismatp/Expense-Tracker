@@ -1,52 +1,63 @@
+// Get saved data or create an empty array
 let data = JSON.parse(localStorage.getItem("expenses")) || [];
 
-const list = document.getElementById("list");
-const balance = document.getElementById("balance");
-const incomeText = document.getElementById("income");
-const expenseText = document.getElementById("expense");
+// Get HTML elements
+let list = document.getElementById("list");
 
-const search = document.getElementById("search");
-const filter = document.getElementById("filter");
-const description = document.getElementById("desc");
-const amount = document.getElementById("amount");
-const type = document.getElementById("type");
-const addButton = document.getElementById("add");
+let balance = document.getElementById("balance");
+let income = document.getElementById("income");
+let expense = document.getElementById("expense");
 
+
+// Save data to Local Storage
 function saveData() {
+
     localStorage.setItem("expenses", JSON.stringify(data));
+
 }
 
-function render() {
+
+// Show all transactions
+function showTransactions() {
 
     list.innerHTML = "";
 
-    let income = 0;
-    let expense = 0;
+    let totalIncome = 0;
+    let totalExpense = 0;
 
-    let searchValue = search.value.toLowerCase();
-    let filterValue = filter.value;
+    let searchText = document.getElementById("search").value.toLowerCase();
+    let filter = document.getElementById("filter").value;
 
-    data.forEach(function(transaction, index) {
 
-        if (!transaction.desc.toLowerCase().includes(searchValue)) {
+    data.forEach(function(item, index) {
+
+        // Search
+        if (!item.desc.toLowerCase().includes(searchText)) {
             return;
         }
 
-        if (filterValue !== "All" && transaction.type !== filterValue) {
+        // Filter
+        if (filter != "All" && item.type != filter) {
             return;
         }
 
+        // Create list item
         let li = document.createElement("li");
-        li.className = transaction.type.toLowerCase();
 
-        li.innerHTML = `
-            <span>
-                <strong>${transaction.desc}</strong><br>
-                Rs. ${transaction.amount}
-            </span>
-        `;
+        li.className = item.type.toLowerCase();
 
+        // Create text
+        let text = document.createElement("span");
+
+        text.innerHTML =
+            "<strong>" + item.desc + "</strong><br>" +
+            "Rs. " + item.amount;
+
+        li.appendChild(text);
+
+        // Delete button
         let deleteButton = document.createElement("button");
+
         deleteButton.textContent = "Delete";
 
         deleteButton.onclick = function() {
@@ -55,7 +66,7 @@ function render() {
 
             saveData();
 
-            render();
+            showTransactions();
 
         };
 
@@ -63,47 +74,91 @@ function render() {
 
         list.appendChild(li);
 
-        if (transaction.type === "Income") {
-            income += transaction.amount;
+
+        // Calculate totals
+        if (item.type == "Income") {
+
+            totalIncome = totalIncome + item.amount;
+
         } else {
-            expense += transaction.amount;
+
+            totalExpense = totalExpense + item.amount;
+
         }
 
     });
 
-    incomeText.textContent = "Rs. " + income;
-    expenseText.textContent = "Rs. " + expense;
-    balance.textContent = "Rs. " + (income - expense);
+
+    income.textContent = "Rs. " + totalIncome;
+
+    expense.textContent = "Rs. " + totalExpense;
+
+    let totalBalance = totalIncome - totalExpense;
+
+    balance.textContent = "Rs. " + totalBalance;
 
 }
 
-addButton.onclick = function() {
 
-    let desc = description.value.trim();
-    let money = Number(amount.value);
+// Add transaction
+document.getElementById("add").onclick = function() {
 
-    if (desc === "" || money <= 0) {
+    let desc = document.getElementById("desc").value.trim();
+
+    let amount = Number(document.getElementById("amount").value);
+
+    let type = document.getElementById("type").value;
+
+
+    if (desc == "" || amount <= 0) {
+
         alert("Please enter valid details.");
+
         return;
+
     }
 
-    data.push({
+
+    let newTransaction = {
+
         desc: desc,
-        amount: money,
-        type: type.value
-    });
+
+        amount: amount,
+
+        type: type
+
+    };
+
+    data.push(newTransaction);
 
     saveData();
 
-    description.value = "";
-    amount.value = "";
 
-    render();
+    document.getElementById("desc").value = "";
+
+    document.getElementById("amount").value = "";
+
+
+    showTransactions();
 
 };
 
-search.oninput = render;
 
-filter.onchange = render;
+// Search
+document.getElementById("search").oninput = function() {
 
-render();
+    showTransactions();
+
+};
+
+
+// Filter
+document.getElementById("filter").onchange = function() {
+
+    showTransactions();
+
+};
+
+
+// First time load
+showTransactions();
