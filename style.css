@@ -9,7 +9,7 @@ body {
     background: #eef2f7;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
     padding: 20px;
 }
@@ -29,109 +29,289 @@ h1 {
     color: #2e7d32;
 }
 
-.summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 20px 0;
+h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eee;
 }
 
-.summary div {
-    flex: 1;
+/* Dashboard - always visible, updates automatically */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.card {
     background: #f8f9fa;
-    padding: 12px;
-    border-radius: 10px;
+    padding: 16px 12px;
+    border-radius: 12px;
     text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s;
 }
 
-.summary h3,
-.summary span {
+.card h3 {
     color: #666;
-    font-size: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
 }
 
-.summary p {
-    margin-top: 8px;
-    font-size: 20px;
-    font-weight: bold;
+.card .amount {
+    font-size: 22px;
+    font-weight: 700;
 }
 
-input,
-select,
-button {
+/* Income card - green theme */
+.income-card {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-color: #a5d6a7;
+}
+
+.income-card .amount {
+    color: #2e7d32;
+}
+
+/* Expense card - red theme */
+.expense-card {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+    border-color: #f48fb1;
+}
+
+.expense-card .amount {
+    color: #d32f2f;
+}
+
+/* Balance card - blue theme */
+.balance {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-color: #90caf9;
+}
+
+.balance .amount {
+    color: #1565c0;
+}
+
+.balance .amount.negative {
+    color: #d32f2f;
+}
+
+/* Controls - search and filter */
+.controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
     width: 100%;
     padding: 12px;
-    margin: 8px 0;
     border-radius: 8px;
     border: 1px solid #ccc;
     font-size: 16px;
 }
 
-input:focus,
-select:focus {
+.controls input:focus,
+.controls select:focus {
     outline: none;
     border-color: #2e7d32;
 }
 
-button {
-    background: #2e7d32;
-    color: white;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s;
+/* Form section */
+.form-section {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #eee;
 }
 
-button:hover {
+.form-section input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.form-section input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+/* Button group - two buttons side by side */
+.btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-group button {
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-income {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-income:hover {
     background: #256428;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.btn-expense {
+    background: #d32f2f;
+    color: white;
+}
+
+.btn-expense:hover {
+    background: #c62828;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+/* List section */
+.list-section h2 {
+    margin-bottom: 15px;
 }
 
 ul {
     list-style: none;
-    margin-top: 20px;
 }
 
 li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    padding: 12px;
+    padding: 14px 16px;
     margin-bottom: 10px;
-
     background: #fafafa;
-
-    border-radius: 8px;
-
+    border-radius: 10px;
     border-left: 6px solid;
+    transition: all 0.2s;
+}
+
+li:hover {
+    background: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 .income {
     border-color: #2e7d32;
+    background: linear-gradient(90deg, #f1f8e9 0%, #fafafa 100%);
 }
 
 .expense {
     border-color: #d32f2f;
+    background: linear-gradient(90deg, #fce4ec 0%, #fafafa 100%);
+}
+
+li .transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+li .transaction-info strong {
+    font-size: 15px;
+    color: #333;
+}
+
+li .transaction-info .transaction-amount {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+li .transaction-info .income-amount {
+    color: #2e7d32;
+}
+
+li .transaction-info .expense-amount {
+    color: #d32f2f;
+}
+
+li .transaction-type {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+li .income-type {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+li .expense-type {
+    background: #fce4ec;
+    color: #d32f2f;
 }
 
 li button {
     width: auto;
-    background: #d32f2f;
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 8px;
+    transition: all 0.2s;
 }
 
-li button:hover {
+li .edit-btn {
+    background: #2e7d32;
+    color: white;
+    border: none;
+}
+
+li .edit-btn:hover {
+    background: #256428;
+}
+
+li .delete-btn {
+    background: #d32f2f;
+    color: white;
+    border: none;
+}
+
+li .delete-btn:hover {
     background: #b71c1c;
 }
 
-/* @media (max-width: 600px) {
-
-    .summary {
-        flex-direction: column;
+/* Responsive */
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
     }
-
+    
+    .controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-group {
+        grid-template-columns: 1fr;
+    }
+    
     .container {
         padding: 20px;
     }
-
-} */
+}

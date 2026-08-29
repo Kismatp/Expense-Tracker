@@ -3,24 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Expense Tracker</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-    <h1>Expense Tracker</h1>
-    <div class="summary">
-    <div><h3>Balance</h3><p id="balance">Rs. 0</p></div>
-    <div><span>Income</span><p id="income">Rs. 0</p></div>
-    <div><span>Expense</span><p id="expense">Rs. 0</p></div>
-    </div>
-    <input id="search" placeholder="Search...">
-    <select id="filter"><option>All</option><option>Income</option><option>Expense</option></select>
-    <input id="desc" placeholder="Description">
-    <input id="amount" type="number" placeholder="Amount">
-    <select id="type"><option>Income</option><option>Expense</option></select>
-    <button id="add">Add Transaction</button>
-    <ul id="list"></ul>
+        <h1>Expense Tracker</h1>
+        
+        <!-- Dashboard - always visible, updates automatically -->
+        <div class="dashboard">
+            <div class="card balance">
+                <h3>Balance</h3>
+                <p id="balance" class="amount">Rs. 0</p>
+            </div>
+            <div class="card income-card">
+                <h3>Income</h3>
+                <p id="income" class="amount positive">Rs. 0</p>
+            </div>
+            <div class="card expense-card">
+                <h3>Expense</h3>
+                <p id="expense" class="amount negative">Rs. 0</p>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="controls">
+            <input id="search" placeholder="Search transactions...">
+            <select id="filter">
+                <option value="All">All</option>
+                <option value="Income">Income Only</option>
+                <option value="Expense">Expense Only</option>
+            </select>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="form-section">
+            <h2>Add Transaction</h2>
+            <input id="desc" placeholder="Description (e.g. Salary, Rent, Food)">
+            <input id="amount" type="number" placeholder="Amount" step="0.01" min="0.01">
+            
+            <!-- Two separate buttons for clear income/expense entry -->
+            <div class="btn-group">
+                <button id="addIncome" class="btn-income">+ Add Income</button>
+                <button id="addExpense" class="btn-expense">- Add Expense</button>
+            </div>
+            
+            <!-- Hidden type field (kept for JS compatibility) -->
+            <select id="type" style="display: none;">
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+        </div>
+
+        <!-- Transaction List -->
+        <div class="list-section">
+            <h2>Transactions</h2>
+            <ul id="list"></ul>
+        </div>
     </div>
     <script src="script.js"></script>
-    </body></html>
+</body>
+</html>
